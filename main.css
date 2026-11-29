@@ -259,6 +259,27 @@ header{
     align-items: center;
     position: relative;
 }
+.page-header__navigation-button.button-general-information{
+    position: relative;
+}
+.general-information-megamenu{
+    position: absolute;
+    top: 80px;
+    padding: 20px;
+    background-color: #f5f0f7;
+    border-radius: 15px;
+    z-index: 100;
+}
+.general-information-megamenu__navigation-list li a {
+    text-decoration: none;
+    color: black;
+}
+.general-information-megamenu__navigation-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .button-products::after, .button-general-information::after{
     content: url(/img/vniz3.png);
     top: 10px;
