@@ -34,15 +34,12 @@ const allHeaderButtonsMobile = document.querySelectorAll(".page-header-buttons--
 const mediaQueryPhone = window.matchMedia("(max-width: 768px)");
 const burgerMegaMenuClothingMenu = document.querySelector(".burger-megamenu__clothing-menu--mob")
 const burgerMegaMenuClothingRow = document.querySelector(".burger-megamenu__product-row--mob.row-clothing")
+const searchMegaMenuMobile = document.querySelector(".search-megamenu--mob")
+const closeSearchMegaMenuMobile = document.querySelector(".search-megamenu__close-megamenu-button--mob")
 
 
 // consts
 function ChangeScreenWidth(event) {
-    console.log(event)
-    console.log(allHeaderButtonsMobile)
-    if (event === mediaQueryPhone){
-        console.log("dsadasd")
-    }
     if (event.matches) {
         allHeaderButtonsMobile.forEach(item => {
             item.classList.remove("hidden")
@@ -57,6 +54,7 @@ function ChangeScreenWidth(event) {
             burgerMegaMenuMobile.classList.add("hidden")
             productsMegaMenu.classList.add("hidden")
             headerButtonProducts.classList.remove("button-clicked")
+            searchMegaMenuMobile.classList.add("hidden")
         })
 }
 ChangeScreenWidth(mediaQueryPhone)
@@ -325,7 +323,20 @@ if(closeMegaMenuButtonMobile){
 
 if(burgerMegaMenuClothingRow){
     burgerMegaMenuClothingRow.addEventListener("click", ()=>{
-        burgerMegaMenuClothingMenu.classList.toggle("hidden")
-        burgerMegaMenuClothingRow.classList.toggle("row-opened")
+        burgerMegaMenuClothingMenu.classList.toggle("hidden");
+        burgerMegaMenuClothingRow.classList.toggle("row-opened");
+    })
+}
+
+if(searchMegaMenuButtonMobile){
+    searchMegaMenuButtonMobile.addEventListener("click", ()=>{
+        searchMegaMenuMobile.classList.remove("hidden");
+        
+    })
+}
+
+if(closeSearchMegaMenuMobile){
+    closeSearchMegaMenuMobile.addEventListener("click", ()=>{
+        searchMegaMenuMobile.classList.add("hidden");
     })
 }

@@ -70,16 +70,52 @@
             <input type="text" class="page-header__search-tab--little-screen" placeholder="Search">
             <nav class="page-header__navigation-tabs-list">
                 <ul>
-                    <li class="page-header__navigation-tabs-item"> <img src="/img/chelovechek.png" alt=""> <a href="">Account</a></li>
-                    <li class="page-header__navigation-tabs-item"><img src="/img/list.png" alt=""> <a href="">List of Offers</a></li>
-                    <li class="page-header__navigation-tabs-item"><img src="/img/cart.png" alt=""> <a href="">Shopping Cart</a></li>
+                    <li class="page-header__navigation-tabs-item account-tab"> <img src="/img/chelovechek.png" alt=""> <a href="">Account</a></li>
+                    <li class="page-header__navigation-tabs-item list-of-offers-tab"><img src="/img/list.png" alt=""> <a href="">List of Offers</a></li>
+                    <li class="page-header__navigation-tabs-item shopping-cart-tab">
+                        <img src="/img/cart.png" alt=""> 
+                        <button class="page-header__shopping-cart-megamenu-button">Shopping cart</button>
+                        <div class="shopping-cart-megamenu hidden">
+                            <div>
+                                <h2>Shopping cart</h2>
+                                <button class="shopping-cart-megamenu__close-megamenu-button"><img src="/img/hrestik.png" alt=""></button>                    
+                            </div>
+                            <div class="productcheckout__product--info">
+                                <h2>Products</h2>
+                                <div class="productcheckout__pic--info">
+                                    <img src="img/tshirt.png" alt="">
+                                    <div class="productcheckout__info">
+                                        <div class="productcheckout__product--name">
+                                            <p>Poloshirt Hugo</p>
+                                        </div>
+                                        <div class="productcheckout__product--price">
+                                            <p class="productcheckout__single--price">13.07</p>
+                                            <p>/each</p>
+                                        </div>
+                                        <div class="productcheckout__size--number">
+                                            <p>Navy | M</p>
+                                            <p class="productcheckout__item-number">Item No.: 000-000</p>
+                                        </div>
+                        
+                                        <div class="productcheckout__quantity--picker">
+                                            <button class="minus--quantity">-</button>
+                                            <input class="productcheckout__quantity--number" value="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" >
+                                            <button class="plus--quantity">+</button>
+                                        </div>
+                                        <img class="productcheckout__delete-icon" src="/img/Vector.png" alt="">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </li>
                 </ul>
             </nav>
             <nav class="page-header__navigation-tabs-list--mob">
                 <ul>
-                <li class="page-header__navigation-tabs-item--mob"><a href=""><img src="/img/chelovechek.png" alt=""></a></li>
-                <li class="page-header__navigation-tabs-item--mob"><a href=""><img src="/img/list.png" alt=""></a></li>
-                <li class="page-header__navigation-tabs-item--mob"><a href=""><img src="/img/cart.png" alt=""></a></li>  
+                <li class="page-header__navigation-tabs-item--mob account-tab"><a href=""><img src="/img/chelovechek.png" alt=""></a></li>
+                <li class="page-header__navigation-tabs-item--mob list-of-offers-tab"><a href=""><img src="/img/list.png" alt=""></a></li>
+                <li class="page-header__navigation-tabs-item--mob shopping-cart-tab"><a href=""><img src="/img/cart.png" alt=""></a></li>  
                 </ul>
             </nav>
         </div>
@@ -141,6 +177,31 @@
                     </li>    
                 </ul>
             </div>
+        </div>
+        <div class="search-megamenu--mob hidden">
+            <div>
+                <input type="text" placeholder="Search for a product or item number…">
+                <button class="search-megamenu__close-megamenu-button--mob"><img src="/img/hrestik.png" alt=""></button>
+            </div>
+            <div class="search-megamenu__frequently-searched-suggestions--mob">
+                <h2>Frequently Searched</h2>
+                <div class="search-megamenu__frequently-searched-row--mob">
+                    <a href="">Work Apron</a>
+                    <a href="">Safety Helmet</a>
+                </div>
+            </div>
+            <div class="search-megamenu__popular-collection-suggestions--mob">
+                <h2>Popular Collections</h2>
+                <div class="search-megamenu__popular-collection-row--mob">
+                    <a href="">Sport-Accessiores</a>
+                    <a href="">Gloves</a>
+                    <a href="">Work Apron</a>
+                    <a href="">Whatever</a>
+                    <a href="">Whatever2</a>
+                    <a href="">Whatever3</a>
+                </div>
+            </div>
+
         </div>
         <div class="header-offerpath">
             <span>Home › List of Offers</span>

@@ -266,7 +266,7 @@ header{
     position: absolute;
     top: 80px;
     padding: 20px;
-    background-color: #f5f0f7;
+    background-color: #e3dde9;
     border-radius: 15px;
     z-index: 100;
 }
@@ -391,11 +391,91 @@ header{
 
 /* MEGAMENU PRODUCTS */
 
+
 .page-header__navigation-tabs-item--mob,
 .page-header__search-tab--little-screen{
     display: none;
 }
+.search-megamenu--mob{
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    z-index: 100;
+    position: absolute;
+    background: white;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 30px 0;
+    top: 0;
+}
+.search-megamenu--mob div:has(.search-megamenu__close-megamenu-button--mob){
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+.search-megamenu__close-megamenu-button--mob{
+        background: none;
+        border: none;
+}
+.search-megamenu--mob div:has(.search-megamenu__close-megamenu-button--mob) input{
+    width: 90%;
+    height: 40px;
+    border-radius: 10px ;
+    background-color: #17316C0F;
+    border: none;
+    background-image:url(/img/zalupa.png) ;
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    padding-left: 30px;
+    font-size: 10px;
 
+}
+.search-megamenu__frequently-searched-suggestions--mob, .search-megamenu__popular-collection-suggestions--mob{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.search-megamenu__frequently-searched-row--mob{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+.search-megamenu__popular-collection-row--mob{
+    display: flex;
+    justify-content: space-between;
+    overflow: scroll;
+    scrollbar-width: none;
+    gap: 30px;
+    white-space: nowrap;
+}
+
+.search-megamenu__popular-collection-row--mob a, .search-megamenu__frequently-searched-row--mob a {
+    color:  #1A2744;
+    background-color: gainsboro;
+    padding: 10px 15px;
+    border-radius: 20px;
+}
+.page-header__navigation-tabs-item.shopping-cart-tab button{
+    border: none;
+    background: none;
+    color: #1A2744;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "Inter", sans-serif;
+}
+.page-header__shopping-cart-megamenu-button{
+    position: relative;
+}
+.shopping-cart-megamenu{
+    width: 30%;
+    position: absolute;
+    right: 2%;
+    background: #f4f2f8;
+    padding: 20px;
+    border-radius: 20px;
+    top: 4%;
+}
 @media (min-width:768px) and (max-width:1300px)  {
     .page-header__search-tab--little-screen{
         display: block;
