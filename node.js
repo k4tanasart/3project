@@ -1,17 +1,27 @@
 // consts
-const quantityEl = document.querySelector(".productcheckout__quantity--number");
-const quantityPlus = document.querySelector(".plus--quantity");
-const quantityMinus = document.querySelector(".minus--quantity");
-const productsEl = document.querySelector(".Products--value");
-const productSinglePrice = Number(document.querySelector(".productcheckout__single--price").textContent);
-const subtotalEl = document.querySelector(".Subtotal--value");
-const vatEl = document.querySelector(".VAT--value");
-const totalEl = document.querySelector(".Total--value");
-const deleteIcon = document.querySelector(".productcheckout__delete-icon");
-const wholeProductCard = document.querySelector(".productcheckout__pic--info");
-const productDeliveryValue = document.querySelector(".Delivery--value").textContent;
-const productFinishingValue = document.querySelector(".Finishing--value").textContent;
+const quantityEl = document.querySelector(".productcheckout .product-card-checkout__quantity-number");
+const quantityPlus = document.querySelector(".productcheckout .product-card-checkout__plus-quantity");
+const quantityMinus = document.querySelector(".productcheckout .product-card-checkout__minus-quantity");
+const productsEl = document.querySelector(".productcheckout .Products--value");
+const productSinglePrice = Number(document.querySelector(".productcheckout .product-card-checkout__single-price").textContent);
+const subtotalEl = document.querySelector(".productcheckout .Subtotal--value");
+const vatEl = document.querySelector(".productcheckout .VAT--value");
+const totalEl = document.querySelector(".productcheckout .Total--value");
+const deleteIcon = document.querySelector(".productcheckout .product-card-checkout__delete-icon");
+const deleteProductCardShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__delete-icon")
+const wholeProductCard = document.querySelector(".productcheckout .product-card-checkout__picture-and-info");
+const wholeProductCardShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__picture-and-info")
+const productDeliveryValue = document.querySelector(".productcheckout .Delivery--value").textContent;
+const productFinishingValue = document.querySelector(".productcheckout .Finishing--value").textContent;
 const headerButtonProducts = document.querySelector(".button-products");
+const subtotalNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__subtotal-number")
+const vatNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__vat-number")
+const productionNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__production-number")
+const shippingNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__shipping-number")
+const totalNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__total-price-number")
+const quantityPickerShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__quantity-number")
+const quantityMinuShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__minus-quantity")
+const quantityPluShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__plus-quantity")
 const headerButtonGeneral = document.querySelector(".page-header__navigation-button.button-general-information");
 const generalInformationMegamenu = document.querySelector(".general-information-megamenu")
 const headerButtonFaq = document.querySelector(".page-header__navigation-button.button-faq");
@@ -36,8 +46,9 @@ const burgerMegaMenuClothingMenu = document.querySelector(".burger-megamenu__clo
 const burgerMegaMenuClothingRow = document.querySelector(".burger-megamenu__product-row--mob.row-clothing")
 const searchMegaMenuMobile = document.querySelector(".search-megamenu--mob")
 const closeSearchMegaMenuMobile = document.querySelector(".search-megamenu__close-megamenu-button--mob")
-
-
+const shoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu")
+const shoppingCartMegamenuButton = document.querySelector(".page-header__shopping-cart-megamenu-button")
+const closeShoppingCartMegamenuButton = document.querySelector(".shopping-cart-megamenu__close-megamenu-button")
 // consts
 function ChangeScreenWidth(event) {
     if (event.matches) {
@@ -69,29 +80,49 @@ let ProductQuantity = Number(quantityEl.value);
 
 // prices, quantity, checkout
 function setprices() {
+    if(Number.isNaN(ProductQuantity))
+        ProductQuantity = 1
+
     quantityEl.value = ProductQuantity;
+    quantityPickerShoppingCartMegamenu.value = ProductQuantity;
     let productsElementSum = ((ProductQuantity * productSinglePrice).toFixed(2));
     productsEl.textContent = productsElementSum + "€";
     let subtotalElementSum = (Number(productsElementSum) + 
     Number(productFinishingValue) +
     Number(productDeliveryValue)).toFixed(2);
     subtotalEl.textContent = subtotalElementSum + "€";
+    subtotalNumberShoppingCartMegamenu.textContent = subtotalElementSum + "€"
     let vatElementSum = (Number(subtotalElementSum) * 0.19).toFixed(2);
+    vatNumberShoppingCartMegamenu.textContent = vatElementSum + "€"
     vatEl.textContent = vatElementSum + "€";
     totalEl.textContent = (Number(subtotalElementSum) + Number(vatElementSum)).toFixed(2) + "€";
-    document.querySelector(".productcheckout__single--price").textContent = productSinglePrice + "€";
+    totalNumberShoppingCartMegamenu.textContent =  totalEl.textContent
+    document.querySelector(".productcheckout .product-card-checkout__single-price").textContent = productSinglePrice + "€";
+    productionNumberShoppingCartMegamenu.textContent = productFinishingValue + "€"
+    shippingNumberShoppingCartMegamenu.textContent = productDeliveryValue + "€"
     document.querySelector(".Delivery--value").textContent = productDeliveryValue + "€";
     document.querySelector(".Finishing--value").textContent = productFinishingValue + "€"
+
 }
 setprices()
     
 
 quantityEl.addEventListener("input", ()=>{
     ProductQuantity = Number(quantityEl.value)
-    setprices()
+        setprices()
+})
+quantityPickerShoppingCartMegamenu.addEventListener("input", ()=>{
+    ProductQuantity = Number(quantityPickerShoppingCartMegamenu.value)
+        setprices()
 })
 
 quantityPlus.addEventListener("click", function() {
+    ProductQuantity += 1;
+    if(ProductQuantity > 99 )
+        ProductQuantity = 99;
+    setprices()
+})
+quantityPluShoppingCartMegamenu.addEventListener("click", ()=>{
     ProductQuantity += 1;
     if(ProductQuantity > 99 )
         ProductQuantity = 99;
@@ -104,10 +135,25 @@ quantityMinus.addEventListener("click", function(){
         ProductQuantity = 0;
     setprices()
 } )
+quantityMinuShoppingCartMegamenu.addEventListener("click", ()=>{
+    ProductQuantity -= 1;
+    if(ProductQuantity < 0 )
+        ProductQuantity = 0;
+    setprices()
+})
 
 if (deleteIcon){
     deleteIcon.addEventListener("click", ()=>{
         wholeProductCard.outerHTML = "";
+        wholeProductCardShoppingCartMegamenu.outerHTML = " ";
+        ProductQuantity = 0;
+        setprices()
+    })
+}
+if(deleteProductCardShoppingCartMegamenu){
+    deleteProductCardShoppingCartMegamenu.addEventListener("click", ()=>{
+        wholeProductCard.outerHTML = "";
+        wholeProductCardShoppingCartMegamenu.outerHTML = " ";
         ProductQuantity = 0;
         setprices()
     })
@@ -120,6 +166,7 @@ if(headerButtonProducts && productsMegaMenu){
     headerButtonProducts.addEventListener("click", ()=>{
         headerButtonProducts.classList.toggle("button-clicked");
         productsMegaMenu.classList.toggle("hidden");
+        shoppingCartMegamenu.classList.add("hidden")
         if(headerButtonGeneral.classList.contains("button-clicked"))
             headerButtonGeneral.classList.remove("button-clicked")
         if(headerButtonFaq.classList.contains("button-clicked"))
@@ -154,6 +201,7 @@ if(headerButtonGeneral){
     headerButtonGeneral.addEventListener("click", ()    =>{
         headerButtonGeneral.classList.toggle("button-clicked");
         generalInformationMegamenu.classList.toggle("hidden")
+        shoppingCartMegamenu.classList.add("hidden")
         if(headerButtonProducts.classList.contains("button-clicked"))
             headerButtonProducts.classList.remove("button-clicked");
             productsMegaMenu.classList.add("hidden")
@@ -338,5 +386,23 @@ if(searchMegaMenuButtonMobile){
 if(closeSearchMegaMenuMobile){
     closeSearchMegaMenuMobile.addEventListener("click", ()=>{
         searchMegaMenuMobile.classList.add("hidden");
+    })
+}
+
+if(shoppingCartMegamenuButton){
+    shoppingCartMegamenuButton.addEventListener("click", ()=>{
+        shoppingCartMegamenu.classList.remove("hidden");
+        productsMegaMenu.classList.add("hidden");
+        headerButtonProducts.classList.remove("button-clicked");
+        headerButtonGeneral.classList.remove("button-clicked");
+        generalInformationMegamenu.classList.add("hidden")
+
+
+    })
+}
+if(closeShoppingCartMegamenuButton){
+    closeShoppingCartMegamenuButton.addEventListener("click", ()=>{
+        shoppingCartMegamenu.classList.add('hidden')
+        
     })
 }

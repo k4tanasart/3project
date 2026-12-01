@@ -75,38 +75,62 @@
                     <li class="page-header__navigation-tabs-item shopping-cart-tab">
                         <img src="/img/cart.png" alt=""> 
                         <button class="page-header__shopping-cart-megamenu-button">Shopping cart</button>
-                        <div class="shopping-cart-megamenu hidden">
+                        <div class="shopping-cart-megamenu hidden ">
                             <div>
-                                <h2>Shopping cart</h2>
-                                <button class="shopping-cart-megamenu__close-megamenu-button"><img src="/img/hrestik.png" alt=""></button>                    
-                            </div>
-                            <div class="productcheckout__product--info">
-                                <h2>Products</h2>
-                                <div class="productcheckout__pic--info">
-                                    <img src="img/tshirt.png" alt="">
-                                    <div class="productcheckout__info">
-                                        <div class="productcheckout__product--name">
-                                            <p>Poloshirt Hugo</p>
+                                <div>
+                                    <h2>Shopping cart</h2>
+                                    <button class="shopping-cart-megamenu__close-megamenu-button"><img src="/img/hrestik.png" alt=""></button>                    
+                                </div>
+                                <div class="product-card-checkout">
+                                    <div class="product-card-checkout__picture-and-info">
+                                        <img src="img/tshirt.png" alt="">
+                                        <div class="product-card-checkout__product-info">
+                                            <div class="product-card-checkout__product-name">
+                                                <p>Poloshirt Hugo</p>
+                                            </div>
+                                            <div class="product-card-checkout__product-price">
+                                                <p class="product-card-checkout__single-price">13.07</p>
+                                                <span>/each</span>
+                                            </div>
+                                            <div class="product-card-checkout__size-and-number">
+                                                <p>Navy | M</p>
+                                                <p class="product-card-checkout__item-number">Item No.: 000-000</p>
+                                            </div>
+                            
+                                            <div class="product-card-checkout__quantity-picker">
+                                                <button class="product-card-checkout__minus-quantity">-</button>
+                                                <input class="product-card-checkout__quantity-number" value="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" >
+                                                <button class="product-card-checkout__plus-quantity">+</button>
+                                            </div>
+                                            <img class="product-card-checkout__delete-icon" src="/img/Vector.png" alt="">
                                         </div>
-                                        <div class="productcheckout__product--price">
-                                            <p class="productcheckout__single--price">13.07</p>
-                                            <p>/each</p>
-                                        </div>
-                                        <div class="productcheckout__size--number">
-                                            <p>Navy | M</p>
-                                            <p class="productcheckout__item-number">Item No.: 000-000</p>
-                                        </div>
-                        
-                                        <div class="productcheckout__quantity--picker">
-                                            <button class="minus--quantity">-</button>
-                                            <input class="productcheckout__quantity--number" value="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" >
-                                            <button class="plus--quantity">+</button>
-                                        </div>
-                                        <img class="productcheckout__delete-icon" src="/img/Vector.png" alt="">
                                     </div>
                                 </div>
                             </div>
-
+                            <div class="product-card-checkout__pricing">
+                                <div class="product-card-checkout__subtotal-row">
+                                    <p>Subtotal</p>
+                                    <span class="product-card-checkout__subtotal-number">0</span>
+                                </div>
+                                <div class="product-card-checkout__vat-row">
+                                    <p>VAT(19%)</p>
+                                    <span class="product-card-checkout__vat-number">0</span>
+                                </div>
+                                <div class="product-card-checkout__production-row">
+                                    <p>Standard Production</p>
+                                    <span class="product-card-checkout__production-number">0</span>
+                                </div>
+                                <button class="product-card-checkout__faster-production-button"><p>Add Prioritized Production</p> <span>+ 65,35 €</span></button>
+                                <div class="product-card-checkout__shipping-row">
+                                    <p>Shipping</p>
+                                    <span class="product-card-checkout__shipping-number">0</span>
+                                </div>
+                                <div class="product-card-checkout__total-price-row">
+                                    <p>Total</p>
+                                    <span class="product-card-checkout__total-price-number">0</span>
+                                </div>
+                                <button class="product-card-checkout__button-checkout">Checkout Securely</button>
+                            </div>
                         </div>
                     </li>
                 </ul>
@@ -212,29 +236,29 @@
     
     <div class="productcheckout">
         <div class="productcheckout__product--card">
-            <div class="productcheckout__product--info">
+            <div class="product-card-checkout">
                 <h2>Products</h2>
-                <div class="productcheckout__pic--info">
+                <div class="product-card-checkout__picture-and-info">
                     <img src="img/tshirt.png" alt="">
-                    <div class="productcheckout__info">
-                        <div class="productcheckout__product--name">
+                    <div class="product-card-checkout__product-info">
+                        <div class="product-card-checkout__product-name">
                             <p>Poloshirt Hugo</p>
                         </div>
-                        <div class="productcheckout__product--price">
-                            <p class="productcheckout__single--price">13.07</p>
-                            <p>/each</p>
+                        <div class="product-card-checkout__product-price">
+                            <p class="product-card-checkout__single-price">13.07</p>
+                            <span>/each</span>
                         </div>
-                        <div class="productcheckout__size--number">
+                        <div class="product-card-checkout__size-and-number">
                             <p>Navy | M</p>
-                            <p class="productcheckout__item-number">Item No.: 000-000</p>
+                            <p class="product-card-checkout__item-number">Item No.: 000-000</p>
                         </div>
         
-                        <div class="productcheckout__quantity--picker">
-                            <button class="minus--quantity">-</button>
-                            <input class="productcheckout__quantity--number" value="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" >
-                            <button class="plus--quantity">+</button>
+                        <div class="product-card-checkout__quantity-picker">
+                            <button class="product-card-checkout__minus-quantity">-</button>
+                            <input class="product-card-checkout__quantity-number" value="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" >
+                            <button class="product-card-checkout__plus-quantity">+</button>
                         </div>
-                        <img class="productcheckout__delete-icon" src="/img/Vector.png" alt="">
+                        <img class="product-card-checkout__delete-icon" src="/img/Vector.png" alt="">
                     </div>
                 </div>
             </div>
