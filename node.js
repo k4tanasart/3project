@@ -49,6 +49,8 @@ const closeSearchMegaMenuMobile = document.querySelector(".search-megamenu__clos
 const shoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu")
 const shoppingCartMegamenuButton = document.querySelector(".page-header__shopping-cart-megamenu-button")
 const closeShoppingCartMegamenuButton = document.querySelector(".shopping-cart-megamenu__close-megamenu-button")
+const addPrioritizedProductionBShoppimgCartMegamenuButton = document.querySelector(".product-card-checkout__faster-production-button")
+const numberPrioritizedProductionBShoppimgCartMegamenuButton = document.querySelector(".product-card-checkout__faster-production-button span").textContent
 // consts
 function ChangeScreenWidth(event) {
     if (event.matches) {
@@ -106,6 +108,13 @@ function setprices() {
 }
 setprices()
     
+if(addPrioritizedProductionBShoppimgCartMegamenuButton){
+    addPrioritizedProductionBShoppimgCartMegamenuButton.addEventListener("click", ()=>{
+        productFinishingValue = numberPrioritizedProductionBShoppimgCartMegamenuButton;
+        setprices()
+    })
+}
+
 
 quantityEl.addEventListener("input", ()=>{
     ProductQuantity = Number(quantityEl.value)
