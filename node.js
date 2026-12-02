@@ -12,7 +12,7 @@ const deleteProductCardShoppingCartMegamenu = document.querySelector(".shopping-
 const wholeProductCard = document.querySelector(".productcheckout .product-card-checkout__picture-and-info");
 const wholeProductCardShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__picture-and-info")
 const productDeliveryValue = document.querySelector(".productcheckout .Delivery--value").textContent;
-const productFinishingValue = document.querySelector(".productcheckout .Finishing--value").textContent;
+let productFinishingValue = document.querySelector(".productcheckout .Finishing--value").textContent;
 const headerButtonProducts = document.querySelector(".button-products");
 const subtotalNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__subtotal-number")
 const vatNumberShoppingCartMegamenu = document.querySelector(".shopping-cart-megamenu .product-card-checkout__vat-number")
@@ -110,10 +110,13 @@ setprices()
     
 if(addPrioritizedProductionBShoppimgCartMegamenuButton){
     addPrioritizedProductionBShoppimgCartMegamenuButton.addEventListener("click", ()=>{
-        productFinishingValue = numberPrioritizedProductionBShoppimgCartMegamenuButton;
+        productFinishingValue = (Number(productFinishingValue) + Number(numberPrioritizedProductionBShoppimgCartMegamenuButton)).toFixed(2);
+        addPrioritizedProductionBShoppimgCartMegamenuButton.classList.add("hidden")
         setprices()
     })
 }
+
+
 
 
 quantityEl.addEventListener("input", ()=>{
@@ -222,6 +225,10 @@ document.addEventListener("click", (event)=>{
     if(!headerButtonGeneral.contains(event.target) && headerButtonGeneral.classList.contains("button-clicked")){
         headerButtonGeneral.classList.remove("button-clicked")
         generalInformationMegamenu.classList.add("hidden")}
+    
+    if (!shoppingCartMegamenu.contains(event.target) && !shoppingCartMegamenu.classList.contains("hidden")){
+        shoppingCartMegamenu.classList.add("hidden")
+    }
 
 })
 document.addEventListener("keydown", (event)=>{
