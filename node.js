@@ -226,7 +226,7 @@ document.addEventListener("click", (event)=>{
         headerButtonGeneral.classList.remove("button-clicked")
         generalInformationMegamenu.classList.add("hidden")}
     
-    if (!shoppingCartMegamenu.contains(event.target) && !shoppingCartMegamenu.classList.contains("hidden")){
+    if (!shoppingCartMegamenu.contains(event.target) && !shoppingCartMegamenuButton.contains(event.target) && !shoppingCartMegamenu.classList.contains("hidden")){
         shoppingCartMegamenu.classList.add("hidden")
     }
 
@@ -235,6 +235,8 @@ document.addEventListener("keydown", (event)=>{
     if (event.key === "Escape" && headerButtonGeneral.classList.contains("button-clicked"))
         headerButtonGeneral.classList.remove("button-clicked")
         generalInformationMegamenu.classList.add("hidden")
+    if (event.key === "Escape" && !shoppingCartMegamenu.classList.contains("hidden"))
+        shoppingCartMegamenu.classList.add("hidden")
 })
 
 
